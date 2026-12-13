@@ -39,6 +39,14 @@ function reviseLine(draft: string): string {
   if (!line.includes(":")) {
     throw new Error("line must name the dish before the trick");
   }
+  // One line means one line: no embedded newline may survive the
+  // whitespace normalisation, and the sentence must close cleanly.
+  if (/[\r\n]/.test(line)) {
+    throw new Error("line must be a single line");
+  }
+  if (!line.endsWith(".")) {
+    throw new Error("line must end with a full stop");
+  }
   return line;
 }
 
